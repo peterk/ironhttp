@@ -1,0 +1,15 @@
+[package]
+name = "ironhttp-core"
+version = "0.1.0"
+edition = "2021"
+description = "Verified sans-IO HTTP/1.1 proxy core (Verus)"
+
+[dependencies]
+# The ONLY dependency allowed in core/. Pinned exactly; see VERUS_VERSION.
+vstd = "=0.0.0-2026-11-01-0251"
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

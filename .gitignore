@@ -1,0 +1,8 @@
+target/
+*.swp
+.verus-log/
+.verus-solver-log/
+fuzz/target/
+fuzz/corpus/
+fuzz/artifacts/
+fuzz/coverage/

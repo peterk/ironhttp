@@ -1,0 +1,5 @@
+GET / HTTP/1.1
+Host: localhost
+X-Time: 12:34:56
+Referer: http://localhost:8080/a?b=c
+

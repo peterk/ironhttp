@@ -1,0 +1,4 @@
+GET http://localhost/a/b?c=d HTTP/1.1
+Host: localhost
+User-Agent: t
+

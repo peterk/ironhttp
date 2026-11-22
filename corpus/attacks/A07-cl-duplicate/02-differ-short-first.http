@@ -1,0 +1,8 @@
+POST / HTTP/1.1
+Host: localhost
+Content-Length: 0
+Content-Length: 40
+
+GET /admin HTTP/1.1
+Host: localhost
+

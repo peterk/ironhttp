@@ -1,0 +1,44 @@
+[package]
+name = "ironhttp-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Deliberately NOT a member of the root workspace (root Cargo.toml: exclude = ["fuzz"]):
+# it needs a nightly toolchain and libFuzzer, and must not slow down or break scripts/check.sh.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+difftest = { path = "../difftest" }
+
+[[bin]]
+name = "fuzz_head"
+path = "fuzz_targets/fuzz_head.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_request"
+path = "fuzz_targets/fuzz_request.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_proxy"
+path = "fuzz_targets/fuzz_proxy.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_conn"
+path = "fuzz_targets/fuzz_conn.rs"
+test = false
+doc = false
+bench = false

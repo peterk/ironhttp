@@ -1,0 +1,6 @@
+GET / HTTP/1.1
+Host: localhost
+Via: 1.0 fred
+X-Forwarded-For: 192.0.2.1
+Forwarded: for=192.0.2.1
+

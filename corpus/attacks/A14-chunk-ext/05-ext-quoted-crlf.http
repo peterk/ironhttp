@@ -1,0 +1,15 @@
+POST / HTTP/1.1
+Host: localhost
+Transfer-Encoding: chunked
+
+5;ext="a
+hello
+0
+
+GET /admin HTTP/1.1
+Host: localhost
+
+"
+hello
+0
+

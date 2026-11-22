@@ -1,0 +1,8 @@
+GET / HTTP/1.1
+Host: localhost
+Connection: X-A, x-b
+X-A: 1
+X-B: 2
+X-C: 3
+connection: x-c
+

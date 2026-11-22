@@ -1,0 +1,9 @@
+POST / HTTP/1.1
+Host: localhost
+Transfer-Encoding: chunked
+Content-Length: 13
+Transfer-Encoding: identity
+
+0
+
+SMUGGLED

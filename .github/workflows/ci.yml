@@ -1,0 +1,13 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: rustup show
+      - name: Pinned Verus
+        run: scripts/install-verus.sh
+      - name: check.sh
+        run: scripts/check.sh

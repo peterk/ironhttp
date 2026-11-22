@@ -1,0 +1,6 @@
+GET / HTTP/1.1
+Host: localhost
+X-Latin1: café
+X-Utf8: cafÃ© â˜ƒ
+X-High: €ÿ
+

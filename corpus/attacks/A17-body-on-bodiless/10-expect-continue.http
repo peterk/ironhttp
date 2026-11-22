@@ -1,0 +1,8 @@
+GET / HTTP/1.1
+Host: localhost
+Expect: 100-continue
+Content-Length: 40
+
+GET /admin HTTP/1.1
+Host: localhost
+

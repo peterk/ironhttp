@@ -1,0 +1,3 @@
+GET http://LOCALHOST/ HTTP/1.1
+Host: localhost
+

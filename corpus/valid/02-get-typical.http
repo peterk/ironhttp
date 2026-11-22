@@ -1,0 +1,7 @@
+GET /index.html?q=1&r=a%20b HTTP/1.1
+Host: localhost
+User-Agent: curl/8.5.0
+Accept: */*
+Accept-Encoding: gzip, deflate, br
+Connection: keep-alive
+

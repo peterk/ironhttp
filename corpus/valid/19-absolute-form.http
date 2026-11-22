@@ -1,0 +1,3 @@
+GET http://localhost/path?x=1 HTTP/1.1
+Host: localhost
+

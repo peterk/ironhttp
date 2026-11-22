@@ -1,0 +1,4 @@
+# Must match the toolchain required by the pinned Verus release (see VERUS_VERSION).
+[toolchain]
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]

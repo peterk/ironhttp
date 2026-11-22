@@ -1,0 +1,3 @@
+GET http://victim.example:8080/ HTTP/1.1
+Host: victim.example
+

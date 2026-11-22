@@ -1,0 +1,23 @@
+[package]
+name = "ironhttp-shell"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "UNVERIFIED tokio shell (M5): sockets, buffers, timeouts, config and logging around the verified ironhttp core"
+
+# Everything here is unverified and trusted (TCB.md section 2). All HTTP parsing and every
+# forwarding decision come from ironhttp-core; this crate only moves octets.
+[[bin]]
+name = "ironhttp"
+path = "src/main.rs"
+
+[dependencies]
+ironhttp-core = { path = "../core" }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros", "signal", "sync"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

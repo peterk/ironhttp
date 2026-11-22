@@ -1,0 +1,14 @@
+POST / HTTP/1.1
+Host: localhost
+Content-Length: 2
+
+okGET / HTTP/1.1
+Host: localhost
+Connection: Keep-Alive, Close
+
+GET /second HTTP/1.1
+Host: localhost
+
+GET /second HTTP/1.1
+Host: localhost
+

@@ -1,0 +1,5 @@
+# Pinned Verus release. scripts/install-verus.sh installs exactly this; scripts/check.sh refuses any other.
+VERUS_RELEASE=0.2026.11.02.8bf68ee
+VERUS_SHA256_X86_LINUX=f3a0119292df8855e4435da8130bee1873b0e6a60c306accf81a08ea687bba3c
+# vstd crate version matching the release (also pinned with '=' in core/Cargo.toml)
+VSTD_CRATE=0.0.0-2026-11-01-0251

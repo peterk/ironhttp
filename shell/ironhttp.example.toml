@@ -1,0 +1,47 @@
+# ironhttp example configuration (all keys shown; [proxy], [limits.*] and [timeouts] have defaults).
+# Routing is static: each listener forwards to exactly one upstream from the allowlist.
+# Deployment assumptions (TCB.md 2a): the upstream speaks HTTP/1.1 incl. chunked (S-4), its limits
+# are at least the proxy's output limits (S-5), and each client connection belongs to one user,
+# i.e. no CDN / load balancer multiplexing users onto one connection in front of ironhttp (S-16).
+
+[[listener]]
+listen = "127.0.0.1:8080"
+upstream = "app"
+
+[[upstream]]
+name = "app"
+addr = "127.0.0.1:8081"     # host:port or ip:port; resolved once at start-up
+
+[proxy]
+via_pseudonym = "ironhttp"  # RFC 9110 token, written as "via: 1.1 <pseudonym>"
+max_connections = 1024
+max_interim = 4             # 1xx responses accepted per request
+
+[limits.request_head]
+max_head_len = 16384
+max_fields = 100
+max_line_len = 8192
+
+[limits.request_body]
+max_content_length = 67108864
+max_trailer_len = 4096
+max_trailer_fields = 32
+
+[limits.response_head]
+max_head_len = 16384
+max_fields = 100
+max_line_len = 8192
+
+[limits.response_body]
+max_content_length = 1073741824
+max_trailer_len = 4096
+max_trailer_fields = 32
+
+[timeouts]                  # milliseconds
+connect_ms = 5000           # TCP connect to the upstream
+header_ms = 10000           # first request: accept .. head forwarded; later: first octet .. head forwarded
+idle_ms = 60000             # keep-alive: answer complete .. first octet of the next request
+io_ms = 30000               # no octet read or written during an exchange
+exchange_ms = 300000        # head forwarded .. answer complete
+linger_ms = 2000            # lingering close (S-9)
+shutdown_grace_ms = 10000   # SIGTERM: time for in-progress exchanges

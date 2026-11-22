@@ -1,0 +1,2 @@
+GET http://victim.example/ HTTP/1.1
+

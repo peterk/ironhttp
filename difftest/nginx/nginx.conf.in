@@ -1,0 +1,87 @@
+# nginx reference instance for the ironhttp differential tests.
+# Rendered by scripts/difftest.sh (@DIR@ = private temp dir, @PORT@ = localhost port) and run
+# as an unprivileged foreground process: `nginx -p @DIR@ -e @DIR@/error.log -c @DIR@/nginx.conf`.
+# Parsing-related settings are deliberately left at nginx defaults: the defaults ARE the reference.
+daemon off;
+master_process off;
+worker_processes 1;
+pid @DIR@/nginx.pid;
+error_log @DIR@/error.log info;
+
+events {
+    worker_connections 64;
+}
+
+http {
+    access_log off;
+    server_tokens off;
+    client_body_temp_path @DIR@/tmp-body;
+    proxy_temp_path       @DIR@/tmp-proxy;
+    fastcgi_temp_path     @DIR@/tmp-fastcgi;
+    uwsgi_temp_path       @DIR@/tmp-uwsgi;
+    scgi_temp_path        @DIR@/tmp-scgi;
+
+    server {
+        listen 127.0.0.1:@PORT@;
+        server_name _;
+
+        # Accept every request nginx itself considers well-formed and echo what it saw.
+        # `return` discards the request body according to nginx's own framing, so the number
+        # of responses on one connection shows how many requests nginx found in the bytes.
+        location / {
+            add_header X-Seen-Method $request_method always;
+            add_header X-Seen-Uri $request_uri always;
+            return 200 "ok\n";
+        }
+    }
+
+    # M2 (body framing): the same parser in front, but every request is proxied to the echo
+    # back-end below. nginx reads (and de-chunks) the whole request body before proxying
+    # (proxy_request_buffering on, HTTP/1.0 upstream), so the Content-Length the back-end
+    # receives is the body length nginx itself framed; the back-end echoes it in X-Body-Len.
+    # proxy_ignore_client_abort: the test client half-closes after writing; requests already
+    # read must still be answered.
+    server {
+        listen 127.0.0.1:@BODY_PORT@;
+        server_name _;
+        location / {
+            proxy_pass http://127.0.0.1:@ECHO_PORT@;
+            proxy_ignore_client_abort on;
+            add_header X-Seen-Method $request_method always;
+            add_header X-Seen-Uri $request_uri always;
+        }
+    }
+
+    server {
+        listen 127.0.0.1:@ECHO_PORT@;
+        server_name _;
+        location / {
+            add_header X-Body-Len "cl=$http_content_length" always;
+            return 200 "ok\n";
+        }
+    }
+
+    # M4 (whole proxy, difftest/src/nginx_conn.rs): nginx as the UPSTREAM of the verified
+    # connection core. Locations that produce every response framing nginx can generate:
+    # Content-Length (return, static), no body (204, 304, HEAD), chunked (gzip with unknown
+    # length), close-delimited (gzip with chunked_transfer_encoding off), "Connection: close"
+    # (keepalive_timeout 0), 206 ranges, 301 / 404 / 405 error pages.
+    server {
+        listen 127.0.0.1:@CONN_PORT@;
+        server_name _;
+        if_modified_since before;
+        keepalive_requests 1000;
+        # nginx does not compress requests that carry Via (gzip_proxied off): every request
+        # through the proxy does.
+        gzip_proxied any;
+        location = /len   { return 200 "hello\n"; }
+        location = /empty { return 200 ""; }
+        location = /204   { return 204; }
+        location = /301   { return 301 /len; }
+        location = /close { keepalive_timeout 0; return 200 "bye\n"; }
+        location /static/ { alias @DIR@/www/; }
+        location /gzip/   { alias @DIR@/www/; gzip on; gzip_min_length 1; gzip_types text/plain; }
+        location /until/  { alias @DIR@/www/; gzip on; gzip_min_length 1; gzip_types text/plain; chunked_transfer_encoding off; }
+        location / { return 200 "ok\n"; }
+    }
+}
