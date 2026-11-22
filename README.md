@@ -1,6 +1,6 @@
 # ironhttp
 
-**An experiment: an HTTP/1.1 reverse proxy whose core is machine-checked to be immune to
+** An HTTP/1.1 reverse proxy whose core is machine-checked to be immune to
 HTTP request smuggling.**
 
 (Please note: ironhttp is a prototype, not production software). 
