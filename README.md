@@ -3,9 +3,10 @@
 **An experiment: an HTTP/1.1 reverse proxy whose core is machine-checked to be immune to
 HTTP request smuggling.**
 
-ironhttp is a research prototype, not production software. It asks a narrow question: how far
-can a proof assistant take an everyday piece of infrastructure? It also asks what is left to
-trust once the proofs pass. The protocol logic is written in Rust and verified with
+(Please note: ironhttp is a prototype, not production software). 
+
+This is a project to explore formally verified code from a specification to implemetnation. 
+The protocol logic is written in Rust and verified with
 [Verus](https://github.com/verus-lang/verus) against a formal specification derived from
 RFC 9110 and RFC 9112. A thin, unverified [tokio](https://tokio.rs) shell moves bytes between
 sockets.
