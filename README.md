@@ -1,7 +1,7 @@
-# ironhttp
+# IronHTTP
 
-** An HTTP/1.1 reverse proxy whose core is machine-checked to be immune to
-HTTP request smuggling.**
+An HTTP/1.1 reverse proxy whose core is machine-checked to be immune to
+HTTP request smuggling (probably)
 
 (Please note: ironhttp is a prototype, not production software). 
 
@@ -17,9 +17,9 @@ tester and shell integrator. A human made every specification decision that was 
 obviously forced by the RFCs. Treat it accordingly: the proofs are checked by a machine, but
 the specification is only as good as its review.
 
-> Status: first draft. All milestones (M0–M5) are complete. `scripts/check.sh` passes with
+> Status: `scripts/check.sh` passes with
 > 1183 verified items, 0 errors, and **zero** `assume`/`external_body` escape hatches in the
-> verified core. Nothing has been deployed or externally audited.
+> verified core. 
 
 ## Architecture
 
