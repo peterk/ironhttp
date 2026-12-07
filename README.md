@@ -17,9 +17,7 @@ tester and shell integrator. A human made every specification decision that was 
 obviously forced by the RFCs. Treat it accordingly: the proofs are checked by a machine, but
 the specification is only as good as its review.
 
-> Status: `scripts/check.sh` passes with
-> 1183 verified items, 0 errors, and **zero** `assume`/`external_body` escape hatches in the
-> verified core. 
+`scripts/check.sh` passes with 1183 verified items, 0 errors, and 0 `assume`/`external_body` escape hatches in the verified core. 
 
 ## Architecture
 
